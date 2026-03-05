@@ -35,7 +35,18 @@ public class PlayerController : MonoBehaviour
 
         winTextObject.SetActive(false); // Aseguramos que el texto de victoria esté oculto al inicio del juego.
 
-    } 
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            Destroy(gameObject); // Destruye el GameObject del jugador al colisionar con un enemigo.
+
+            winTextObject.gameObject.SetActive(true); // Muestra el texto de derrota (puede ser el mismo que el de victoria o uno diferente).
+            winTextObject.GetComponent<TextMeshProUGUI>().text = "You Lose!"; // Cambia el texto a "You Lose!" para indicar la derrota.
+        }
+    }
 
     // OnMove es un método especial del nuevo Input System.
     // Se ejecuta automáticamente cuando la acción "Move" es activada.
@@ -59,10 +70,13 @@ public class PlayerController : MonoBehaviour
         // Actualiza el texto del contador para mostrar el número actual de objetos recogidos.
         countText.text = "Count: " + count.ToString();
 
-        // Si el contador es mayor o igual a 12, muestra el texto de victoria.
+        // Si el contador es mayor o igual a 3, muestra el texto de victoria.
         if (count >= 12) {
             // Activa el GameObject que contiene el texto de victoria, haciéndolo visible en la pantalla.
-            winTextObject.SetActive(true);
+            winTextObject.gameObject.SetActive(true);
+            winTextObject.GetComponent<TextMeshProUGUI>().text = "You Win!"; // Cambia el texto a "You Win!" para indicar la victoria.
+
+            Destroy(GameObject.FindGameObjectWithTag("Enemy")); // Destruye el primer GameObject que tenga la etiqueta "Enemy", eliminando así al enemigo del juego.
         }
     }
 
